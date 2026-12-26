@@ -1,0 +1,464 @@
+import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
+
+apply plugin: 'com.android.library'
+apply plugin: 'org.telegram.build-plugin'
+apply plugin: 'idea'
+
+idea {
+    module {
+        excludeDirs += [
+            file('jni/twidget/twidget'),
+            file('jni/twidget/widget-sandbox'),
+            file('jni/twidget/nova-safe'),
+            file('jni/td'),
+            file('jni/third_party/absl'),
+            file('jni/third_party/boringssl'),
+            file('jni/third_party/dav1d'),
+            file('jni/third_party/ffmpeg'),
+            file('jni/third_party/libvpx'),
+            file('jni/third_party/libyuv'),
+            file('jni/third_party/openh264'),
+            file('jni/third_party/libsrtp'),
+            file('jni/third_party/sframe'),
+            file('jni/third_party/xiph'),
+            file('jni/third_party/libprisma'),
+            file('jni/third_party/boost-regex'),
+            file('jni/tgcalls'),
+            file('jni/tlottie'),
+            file('jni/voip/webrtc'),
+            file('jni/sqlite')
+        ]
+    }
+}
+
+repositories {
+    mavenCentral()
+    google()
+}
+
+configurations {
+    compile.exclude module: 'support-v4'
+}
+
+configurations.all {
+    exclude group: 'androidx.recyclerview', module: 'recyclerview'
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.core:core:1.16.0'
+    implementation 'androidx.media:media:1.8.0'
+    // Used directly (MutableIntList etc.). Since AGP 9 the compile classpath is no longer aligned
+    // with the runtime one, so the version that ships in the APK has to be declared here.
+    implementation 'androidx.collection:collection:1.4.2'
+    implementation 'androidx.palette:palette:1.0.0'
+    implementation 'androidx.exifinterface:exifinterface:1.3.6'
+    implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
+    implementation "androidx.sharetarget:sharetarget:1.2.0"
+    implementation 'androidx.interpolator:interpolator:1.0.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.0.0'
+    implementation 'androidx.biometric:biometric:1.1.0'
+    implementation 'androidx.webkit:webkit:1.14.0'
+
+    // zxing core is Apache-2.0 pure Java on Maven Central, not Play Services;
+    // the com.google group id is a naming coincidence. Upstream dropped its
+    // vendored copy of these sources in 12.10.0 in favour of the artifact.
+    implementation 'com.google.zxing:core:3.5.4'
+    implementation 'com.neovisionaries:nv-websocket-client:2.14'
+
+    implementation 'androidx.car.app:app:1.4.0'
+    implementation 'androidx.car.app:app-projected:1.4.0'
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+
+    compileOnly 'org.checkerframework:checker-qual:2.5.2'
+    compileOnly 'org.checkerframework:checker-compat-qual:2.5.0'
+
+    implementation 'com.googlecode.mp4parser:isoparser:1.0.6'
+    implementation 'com.stripe:stripe-android:2.0.2'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'com.google.guava:guava:31.1-android'
+
+    // Pinned: firebase-pnv alone would pull credentials 1.5.0 (passkeys were built on 1.6.0-alpha04).
+    implementation "androidx.credentials:credentials:1.6.0-alpha04"
+
+    implementation "io.noties.markwon:core:4.6.2"
+    implementation "io.noties.markwon:ext-strikethrough:4.6.2"
+    implementation "io.noties.markwon:ext-tables:4.6.2"
+    implementation "io.noties.markwon:html:4.6.2"
+    implementation "io.noties.markwon:inline-parser:4.6.2"
+    implementation("io.noties.markwon:ext-latex:4.6.2") {
+        exclude group: 'ru.noties', module: 'jlatexmath-android'
+    }
+
+    // Built from TMessagesProj_Modules/media (included build, see settings.gradle).
+    def media3Version = '1.11.1'
+    api "androidx.media3:media3-exoplayer:$media3Version"
+    api "androidx.media3:media3-exoplayer-dash:$media3Version"
+    api "androidx.media3:media3-exoplayer-hls:$media3Version"
+    api "androidx.media3:media3-decoder-ffmpeg:$media3Version"
+    api "androidx.media3:media3-session:$media3Version"
+    api project(':TMessagesProj_Modules:jlatexmath')
+    api project(':TMessagesProj_Modules:webrtc')
+
+//    implementation 'com.google.mlkit:translate:17.0.3'
+
+    // 3.0.10 or later: 3.0.9 and older bind our PushService to hand over an event and unbind
+    // after 1s, which the cold start of this app regularly loses, and a bind that never
+    // connects leaves the connector's internal event queue stuck for the whole process (no
+    // endpoint, no messages).
+    implementation 'org.unifiedpush.android:connector:3.3.6'
+    // 3.1.0 or later: 3.0.0 asks Play Services for a token with the legacy
+    // com.google.iid.TOKEN_REQUEST broadcast, which current Play Services never answers, so
+    // a new registration waits for an endpoint forever.
+    implementation 'org.unifiedpush.android:embedded-fcm-distributor:3.1.0'
+    implementation 'org.maplibre.gl:android-sdk:13.8.0'
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+}
+
+//return an api key from a properties file.
+def getAppId() {
+    Properties properties = new Properties()
+    properties.load(new FileInputStream("./API_KEYS"))
+    return properties.get("APP_ID")
+}
+def getAppHash() {
+    Properties properties = new Properties()
+    properties.load(new FileInputStream("./API_KEYS"))
+    return "\"" + properties.get("APP_HASH") + "\""
+}
+
+// If all requested tasks target the same single F-Droid per-ABI flavor, return that ABI
+// so the library's CMake build can be limited to just that ABI. Returns null otherwise
+// (fat builds, local development, multiple ABIs requested).
+// Note: flavors are matched longest-first so AfatFdX86_64 is matched before AfatFdX86.
+def detectSingleFdAbi() {
+    def fdFlavorToAbi = [
+        'AfatFdArm64'  : 'arm64-v8a',
+        'AfatFdArm32'  : 'armeabi-v7a',
+        'AfatFdX86_64' : 'x86_64',
+        'AfatFdX86'    : 'x86',
+    ]
+    def detectedAbis = [] as Set
+    gradle.startParameter.taskNames.each { taskName ->
+        // Match longest flavor name first to avoid AfatFdX86 matching inside AfatFdX86_64.
+        def matched = fdFlavorToAbi.sort { -it.key.length() }.find { flavor, _ ->
+            taskName.contains(flavor)
+        }
+        if (matched) detectedAbis << matched.value
+    }
+    return detectedAbis.size() == 1 ? detectedAbis.first() : null
+}
+def singleFdAbi = detectSingleFdAbi()
+
+android {
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    ndkVersion "27.2.12479018"
+
+
+    // fork: native libraries are taken prebuilt from the upstream APK of the same tag (TMessagesProj_App/src/main/jniLibs)
+
+    // IWidgetEngine: the widget engine's isolated process (WidgetEngineService).
+    buildFeatures {
+        aidl true
+        buildConfig true
+    }
+
+    lint {
+        disable += ['MissingTranslation', 'ExtraTranslation', 'BlockedPrivateApi']
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+
+        coreLibraryDesugaringEnabled true
+    }
+
+    defaultConfig {
+        minSdk 24
+
+        vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
+
+        multiDexEnabled true
+
+        // Limit CMake to a single ABI for per-ABI F-Droid builds; has no effect otherwise.
+        if (singleFdAbi) ndk.abiFilters singleFdAbi
+
+        externalNativeBuild {
+            cmake {
+                version '3.22.1'
+                def cmakeArgs = ['-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-24'] //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                if (getProps('QUIET_NATIVE_BUILD')) {
+                    cmakeArgs += '-DQUIET_BUILD=ON'
+                }
+                arguments(*cmakeArgs)
+                targets 'tmessages.49', 'twidget'
+            }
+        }
+
+        buildConfigField "int", "APP_ID", getAppId()
+        buildConfigField "String", "APP_HASH", getAppHash()
+    }
+
+    buildTypes {
+        debug {
+            jniDebuggable true
+            shrinkResources false
+            multiDexEnabled true
+            ndk.debugSymbolLevel = 'NONE'
+            buildConfigField "String", "BUILD_VERSION_STRING", "\"" + APP_VERSION_NAME + "\""
+            buildConfigField "String", "BETA_URL", "\"\""
+            buildConfigField "boolean", "DEBUG_VERSION", "true"
+            buildConfigField "boolean", "DEBUG_PRIVATE_VERSION", "true"
+            buildConfigField "boolean", "BUNDLE", "false"
+            buildConfigField "int", "VERSION_NUM", "0"
+        }
+
+        standalone {
+            matchingFallbacks = ['release']
+            jniDebuggable false
+            multiDexEnabled true
+            ndk.debugSymbolLevel = 'NONE'
+            buildConfigField "String", "BUILD_VERSION_STRING", "\"" + APP_VERSION_NAME + "\""
+            buildConfigField "String", "BETA_URL", "\"\""
+            buildConfigField "boolean", "DEBUG_VERSION", "false"
+            buildConfigField "boolean", "DEBUG_PRIVATE_VERSION", "false"
+            buildConfigField "boolean", "BUNDLE", "false"
+            buildConfigField "int", "VERSION_NUM", "6"
+        }
+
+        release {
+            jniDebuggable false
+            shrinkResources false
+            multiDexEnabled true
+            ndk.debugSymbolLevel = 'NONE'
+            buildConfigField "String", "BUILD_VERSION_STRING", "\"" + APP_VERSION_NAME + "\""
+            buildConfigField "String", "BETA_URL", "\"\""
+            buildConfigField "boolean", "DEBUG_VERSION", "false"
+            buildConfigField "boolean", "DEBUG_PRIVATE_VERSION", "false"
+            buildConfigField "boolean", "BUNDLE", "false"
+            buildConfigField "int", "VERSION_NUM", "7"
+        }
+    }
+
+    namespace 'org.telegram.messenger'
+
+    buildFeatures {
+        aidl = true
+    }
+}
+
+
+def getProps(String propName) {
+    def propsFile = rootProject.file('local.properties')
+    if (propsFile.exists()) {
+        def props = new Properties()
+        props.load(new FileInputStream(propsFile))
+        return props[propName]
+    } else {
+        return "";
+    }
+}
+
+// Gradle 9 removed Project.exec; task actions run commands through an
+// injected ExecOperations instead.
+interface NativeExecOps {
+    @javax.inject.Inject
+    ExecOperations getExecOps()
+}
+def nativeExec = objects.newInstance(NativeExecOps).execOps
+
+// Shared first step: init submodules and apply source-tree patches (idempotent).
+// All per-ABI tasks depend on this so patches are applied exactly once.
+task patchNativeSources {
+    description = 'Init native submodules and apply source patches.'
+    doLast {
+        nativeExec.exec {
+            workingDir rootDir
+            commandLine 'git', 'submodule', 'update', '--init',
+                'TMessagesProj/jni/third_party/libvpx',
+                'TMessagesProj/jni/third_party/ffmpeg',
+                'TMessagesProj/jni/third_party/dav1d',
+                'TMessagesProj/jni/third_party/xiph/ogg',
+                'TMessagesProj/jni/third_party/xiph/opus',
+                'TMessagesProj/jni/third_party/xiph/opusfile',
+                'TMessagesProj/jni/third_party/openh264',
+                'TMessagesProj/jni/third_party/libyuv',
+                'TMessagesProj/jni/third_party/sqlite',
+                'TMessagesProj/jni/tgcalls',
+                'TMessagesProj/jni/wallet-engine',
+                'TMessagesProj/jni/mtproto-engine',
+                'TMessagesProj/jni/third_party/libprisma',
+                'TMessagesProj/jni/third_party/boost-regex',
+                'TMessagesProj/jni/third_party/boringssl',
+                'TMessagesProj/jni/tlottie',
+                'TMessagesProj/jni/tinylid',
+                'TMessagesProj/jni/tinyasr',
+                'TMessagesProj/jni/twidget/nova-safe',
+                'TMessagesProj/jni/twidget/twidget',
+                'TMessagesProj/jni/twidget/widget-sandbox',
+                'TMessagesProj/jni/td',
+                'TMessagesProj/jni/whisper'
+        }
+        for (script in ['patch_dav1d.sh', 'patch_td.sh']) {
+            nativeExec.exec {
+                workingDir "${projectDir}/jni"
+                commandLine 'bash', script
+            }
+        }
+    }
+}
+
+// Upstream builds every bundled static library from source with
+// jni/prebuild/build_*.sh and commits the resulting archives. F-Droid cannot
+// ship binaries it did not build, so the archives are gitignored and the same
+// scripts run here instead. They read ABIS/LIB_DIR/INCLUDE_DIR from the
+// environment and already do the reproducibility work the fork used to bolt on
+// itself: prefix-mapping the checkout and the NDK to /jni and /android-ndk,
+// SOURCE_DATE_EPOCH/TZ/LC_ALL, stripping debug info and .comment, and
+// rewriting the configure command line libvpx and ffmpeg compile into their
+// own archives (jni/prebuild/common.sh).
+//
+// build_all.sh is deliberately not used: it wipes lib/ and include/ before
+// running, which would throw away the other ABIs on every per-ABI task.
+// Each step: script, archives it writes for the ABI, ABI-independent files it
+// writes after them (prebuild/include/...), so a run interrupted between the
+// two repeats instead of leaving CMake without its inputs.
+def prebuildSteps = [
+    ['build_boringssl.sh', ['libcrypto.a', 'libssl.a'], []],
+    ['build_openh264.sh' , ['libopenh264.a'], []],
+    ['build_opus.sh'     , ['libopus.a'], []],
+    ['build_libvpx.sh'   , ['libvpx.a'], []],
+    ['build_dav1d.sh'    , ['libdav1d.a'], []],
+    ['build_ffmpeg.sh'   , ['libavcodec.a', 'libavformat.a', 'libavutil.a',
+                            'libswresample.a', 'libswscale.a'], ['%ABI%/libavutil/avconfig.h']],
+    ['build_rust_bundle.sh', ['libtgrust.a'],
+        ['tinyasr/tinyasr.h', 'mtproto_engine/mtproto_engine.h']],
+    // Only the UniFFI C++ bindings; the engine itself is in libtgrust.a.
+    ['build_wallet_engine.sh', [], ['wallet-engine/wallet_engine.cpp']],
+    ['build_tdlib.sh'    , ['libtde2e.a', 'libtdutils.a'], []],
+    ['build_sqlite.sh'   , ['libsqlite.a'], ['sqlite/sqlite3.h']],
+    ['build_twidget_rust.sh', ['libtwidget_rust.a'], ['twidget_rust/twidget_rust.h']],
+]
+
+// The Rust scripts pick their toolchain with rustup from a rust-toolchain.toml
+// in the source tree. The same file pins it here: the version is installed by
+// jni/setup_rust.sh into fixed homes (no build environment ships Rust) and
+// selected through RUSTUP_TOOLCHAIN, which also skips the rustfmt/clippy
+// components the files list. A different rustc emits different code for
+// identical sources, so it must never float.
+def rustToolchainFiles = [
+    'build_rust_bundle.sh'  : 'jni/rust-bundle/rust-toolchain.toml',
+    'build_wallet_engine.sh': 'jni/gram-wallet/rust-toolchain.toml',
+    'build_twidget_rust.sh' : 'jni/twidget/rust/rust-toolchain.toml',
+]
+def rustupHome    = '/var/tmp/mg-rustup'
+def cargoHome     = '/var/tmp/mg-cargo'
+def rustChannel = { String path ->
+    def m = file(path).text =~ /(?m)^\s*channel\s*=\s*"(\d+\.\d+\.\d+)"/
+    if (!m.find()) {
+        throw new GradleException("${path}: no pinned x.y.z channel")
+    }
+    return m.group(1)
+}
+
+// Register one build task per ABI. Each task compiles only for its ABI, so an
+// F-Droid single-ABI build still compiles one ABI.
+['buildNativeLibsArm64'  : 'arm64-v8a',
+ 'buildNativeLibsArm32'  : 'armeabi-v7a',
+ 'buildNativeLibsX86_64' : 'x86_64',
+ 'buildNativeLibsX86'    : 'x86',
+].each { taskName, abi ->
+    tasks.register(taskName) {
+        description = "Build native libraries for ${abi}."
+        dependsOn patchNativeSources
+        doLast {
+            def prebuildDir = "${projectDir}/jni/prebuild"
+            def libDir = file("${prebuildDir}/lib/${abi}")
+            def baseEnv = [
+                ANDROID_NDK_HOME: androidComponents.sdkComponents.ndkDirectory.get().asFile.toString(),
+                ANDROID_SDK_ROOT: androidComponents.sdkComponents.sdkDirectory.get().asFile.toString(),
+                ABIS            : abi,
+            ]
+            if (System.getenv('NINJA_PATH')) {
+                baseEnv['NINJA_BIN'] = System.getenv('NINJA_PATH')
+            }
+
+            prebuildSteps.each { script, archives, includes ->
+                def done = archives.every { new File(libDir, it).exists() } &&
+                    includes.every {
+                        file("${prebuildDir}/include/${it.replace('%ABI%', abi)}").exists()
+                    }
+                if (done) {
+                    return
+                }
+                def env = new LinkedHashMap(baseEnv)
+                if (script == 'build_ffmpeg.sh') {
+                    // build_ffmpeg.sh stamps FFMPEG_VERSION with `git describe`
+                    // of the submodule, whose output depends on whether the
+                    // clone carries tags and on git's auto-scaled abbreviation
+                    // length, so the same pin can give "n8.1.2-30-g45f1910444"
+                    // or "45f1910444" depending on how it was fetched. With no
+                    // usable git dir the script falls back to the submodule's
+                    // RELEASE file, which is the same in every checkout.
+                    // F-Droid reproducibility needs that; upstream builds from
+                    // a checkout that has tags.
+                    env['GIT_DIR'] = '/nonexistent'
+                }
+                def toolchainFile = rustToolchainFiles[script]
+                if (toolchainFile) {
+                    def toolchain = rustChannel("${projectDir}/${toolchainFile}")
+                    env['RUSTUP_HOME'] = rustupHome
+                    env['CARGO_HOME'] = cargoHome
+                    env['PATH'] = "${cargoHome}/bin:" + System.getenv('PATH')
+                    env['RUSTUP_TOOLCHAIN'] = toolchain
+                    nativeExec.exec {
+                        workingDir "${projectDir}/jni"
+                        environment env
+                        commandLine 'bash', 'setup_rust.sh', toolchain
+                    }
+                }
+                nativeExec.exec {
+                    workingDir prebuildDir
+                    environment env
+                    commandLine 'bash', "${prebuildDir}/${script}"
+                }
+            }
+        }
+    }
+}
+
+// Ensure sequential execution when all 4 per-ABI tasks run together (fat builds),
+// avoiding races in patch scripts that write shared source files.
+tasks.named('buildNativeLibsArm32').configure  { mustRunAfter 'buildNativeLibsArm64'  }
+tasks.named('buildNativeLibsX86_64').configure { mustRunAfter 'buildNativeLibsArm32'  }
+tasks.named('buildNativeLibsX86').configure    { mustRunAfter 'buildNativeLibsX86_64' }
+
+// Combined task for fat/bundle builds (all 4 ABIs).
+task buildNativeLibs(description: 'Build native libraries for all ABIs.') {
+    dependsOn 'buildNativeLibsArm64', 'buildNativeLibsArm32',
+              'buildNativeLibsX86_64', 'buildNativeLibsX86'
+}
+
+// Wire each CMake task to the matching per-ABI native build task.
+// CMake task names include the ABI in brackets, e.g. configureCMakeRelease[arm64-v8a].
+afterEvaluate {
+    def abiToTask = [
+        'arm64-v8a'   : 'buildNativeLibsArm64',
+        'armeabi-v7a' : 'buildNativeLibsArm32',
+        'x86_64'      : 'buildNativeLibsX86_64',
+        'x86'         : 'buildNativeLibsX86',
+    ]
+    def fallbackTask = singleFdAbi ? abiToTask[singleFdAbi] : 'buildNativeLibs'
+    tasks.matching {
+        it.name.matches('configureCMake.*') ||
+            it.name.matches('buildCMake.*') ||
+            it.name.matches('externalNativeBuild.*')
+    }.configureEach { task ->
+        def matched = abiToTask.find { abi, _ -> task.name.contains(abi) }
+        task.dependsOn tasks.named(matched ? matched.value : fallbackTask)
+    }
+}

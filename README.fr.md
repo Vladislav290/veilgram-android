@@ -1,0 +1,58 @@
+# Veilgram pour Android
+
+[English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Беларуская](README.be.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Français**
+
+Un client Telegram non officiel : calme, privé et à code ouvert. Il existe aussi une [version pour Windows](https://github.com/Vladislav290/veilgram-desktop).
+
+## Le premier lancement
+
+Après la connexion, l'application demande l'essentiel en une minute : thème, police, confidentialité, vitesse. Les publicités, les stories, l'onglet Actualités, les offres Premium et les fonctions d'IA ont disparu dès le départ. Tout peut être réactivé.
+
+## Ce qu'elle fait
+
+**Ton téléphone reste le tien**
+- La carte SIM n'est pas lue : ni le numéro, ni l'opérateur, ni le nombre de cartes
+- Au lieu du modèle, de la version du système, de la langue et du fuseau horaire, Telegram reçoit un appareil inventé. Tu peux saisir le tien : Veilgram → Appareil
+- L'application ne demande pas l'accès aux contacts ni aux appels. Aucune entrée avec ton identifiant dans les comptes du téléphone
+- La source d'installation et la puissance du téléphone ne sont pas communiquées, les mini-applications voient le même appareil inventé
+- Pas de télémétrie. Les services internes sont fermés aux autres applications
+
+**Mode fantôme**
+- Pas de confirmation de lecture, pas d'« en ligne », pas d'« écrit », pas de vues de stories. Chaque point séparément
+
+**Discussions**
+- Les messages supprimés et modifiés sont conservés
+- Les marques de pistage sont retirées des liens, les liens t.me peuvent demander avant de s'ouvrir
+- Les brouillons peuvent rester sur le téléphone, l'aperçu des liens se désactive
+- Dossiers sans les limites de Telegram, plus de discussions épinglées, recherche avec opérateurs
+- Coffre chiffré pour les notes, connexion par QR code, ordre des comptes
+
+**Apparence**
+- Thèmes : Lavande, Violette, AMOLED, Minuit, Coucher de soleil et les couleurs du fond d'écran (Material You, Android 12+)
+- Polices Onest, Golos, Inter, Rubik ou celle du téléphone, trois épaisseurs, trois tailles
+- Menu de réglages court, forme des avatars, onglets superflus masqués
+
+**Vitesse et batterie**
+- Les fichiers passent par 4 ou 8 connexions. Un client ordinaire sans Premium en utilise 2
+- Économie d'énergie : partielle ou complète
+
+**Mises à jour**
+- L'application trouve elle-même la nouvelle version et ne l'installe que si elle est signée avec notre clé
+
+Les réglages sont dans Paramètres → Veilgram. Nos écrans existent en sept langues et suivent la langue de Telegram.
+
+## Ce qu'elle ne peut pas faire
+
+Telegram voit toujours le numéro du compte et l'adresse IP, le service fonctionne ainsi. Un VPN cache l'IP. Il n'y a pas encore Tor dans la version Android. Les messages éphémères sont signalés comme ouverts, comme d'habitude.
+
+## Installation
+
+[Releases](https://github.com/Vladislav290/veilgram-android/releases/latest), Android 7 ou plus récent. `arm64-v8a` convient à presque tous les téléphones, `armeabi-v7a` aux anciens, `x86_64` et `x86` aux émulateurs et Chromebook, `universal` partout, mais il est plus gros.
+
+## De quoi elle est faite
+
+[Mercurygram](https://github.com/Mercurygram/Mercurygram) 13.4.6.0.6, lui-même tiré de [Telegram pour Android](https://github.com/DrKLO/Telegram). Seules les différences sont ici. La compilation est décrite dans la [version anglaise](README.md#what-it-is-made-of). Polices sous OFL, code sous GPL-2.0.
+
+## Qui l'a faite
+
+[Vladislav](https://github.com/Vladislav290) : idée, choix de design, essais. Claude (Anthropic) : code, thèmes, textes.
