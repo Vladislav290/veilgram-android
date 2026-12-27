@@ -1,8 +1,10 @@
-# Veilgram para Android
+<p align="center"><img src="docs/images/banner.svg" alt="Veilgram" width="100%"></p>
 
 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Беларуская](README.be.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md)
 
 Un cliente no oficial de Telegram: tranquilo, privado y de código abierto. También hay una [versión para Windows](https://github.com/Vladislav290/veilgram-desktop).
+
+<!-- screens -->
 
 ## El primer inicio
 

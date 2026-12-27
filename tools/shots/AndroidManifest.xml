@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.veilgram.shots">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+    <application android:label="Veilgram shots" />
+    <instrumentation android:name=".Shots" android:targetPackage="io.github.veilgram" />
+</manifest>

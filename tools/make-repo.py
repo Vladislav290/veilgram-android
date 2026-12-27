@@ -62,6 +62,7 @@ for path, data in changed:
 (OUT / "tools").mkdir(parents=True)
 for name in ("patch-veil.py", "patch-ui.py", "patch-m3.py", "patch-hub.py", "make-icons.py", "render-logo.ps1", "make-themes.py", "make-fonts.py", "langs.py", "split.py", "update-base.py", "make-repo.py"):
     shutil.copy(ROOT / name, OUT / "tools" / name)
+shutil.copytree(ROOT / "shots", OUT / "tools/shots")
 shutil.copy(SRC / "LICENSE", OUT / "LICENSE")
 print(len(changed), "files,", sum(len(d) for _, d in changed) // 1024, "KB")
 print("\n".join(p for p, _ in changed if p not in upstream and not p.endswith(".java"))[:3000])
