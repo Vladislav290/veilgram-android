@@ -23,6 +23,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ inputs.version }}
+      ANDROID_AVD_HOME: /home/runner/.android/avd
       CERT: 7a9d6f783d2451032c8d3edafa25421c826e904d8f62b4f3af414bfdb182dca9
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -47,17 +48,28 @@ jobs:
           set -euo pipefail
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir -p "$ANDROID_AVD_HOME"
           manager=$ANDROID_HOME/cmdline-tools/latest/bin
           image='system-images;android-34;google_apis;x86_64'
           yes | "$manager/sdkmanager" --licenses > /dev/null || true
           "$manager/sdkmanager" emulator platform-tools "$image" > /dev/null
           echo no | "$manager/avdmanager" create avd -n shots -k "$image" -d pixel_7 --force
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -accel-check || true
+          df -h /
 
       - name: Start the app and take pictures.
         run: |
           set -euo pipefail
           "$ANDROID_HOME/emulator/emulator" -avd shots -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
-          bash tools/shots/shots.sh "apks/Veilgram-$VERSION-x86_64.apk" shots || { tail -20 emulator.log; exit 1; }
+          pid=$!
+          for _ in $(seq 60); do
+            kill -0 $pid 2>/dev/null || { tail -40 emulator.log; echo "::error::the emulator has stopped"; exit 1; }
+            "$ANDROID_HOME/platform-tools/adb" devices | grep -q 'emulator.*device$' && break
+            sleep 3
+          done
+          "$ANDROID_HOME/platform-tools/adb" devices | grep -q 'emulator.*device$' || { tail -40 emulator.log; echo "::error::the emulator does not answer"; exit 1; }
+          timeout 1200 bash tools/shots/shots.sh "apks/Veilgram-$VERSION-x86_64.apk" shots || { tail -40 emulator.log; exit 1; }
 
       # They wait in a branch of their own, the good ones go to docs/images by hand.
       - name: Keep the pictures.
