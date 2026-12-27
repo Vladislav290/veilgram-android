@@ -1,0 +1,74 @@
+name: Pictures
+
+# Takes the pictures for the README again, from the APK of a published release.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, the same as the tag
+        default: 1.0.0
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: pictures
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      ANDROID_AVD_HOME: /home/runner/.android/avd
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Get the APK.
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          mkdir apks
+          gh release download "$VERSION" -D apks -p "Veilgram-$VERSION-x86_64.apk" -p SHA256SUMS.txt
+          cd apks && sha256sum -c --ignore-missing SHA256SUMS.txt
+
+      - name: Prepare the emulator.
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir -p "$ANDROID_AVD_HOME"
+          manager=$ANDROID_HOME/cmdline-tools/latest/bin
+          image='system-images;android-34;google_apis;x86_64'
+          yes | "$manager/sdkmanager" --licenses > /dev/null || true
+          "$manager/sdkmanager" emulator platform-tools "$image" > /dev/null
+          echo no | "$manager/avdmanager" create avd -n shots -k "$image" -d pixel_7 --force
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -accel-check || true
+          df -h /
+
+      - name: Start the app and take pictures.
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/emulator/emulator" -avd shots -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
+          pid=$!
+          for _ in $(seq 60); do
+            kill -0 $pid 2>/dev/null || { tail -40 emulator.log; echo "::error::the emulator has stopped"; exit 1; }
+            "$ANDROID_HOME/platform-tools/adb" devices | grep -q 'emulator.*device$' && break
+            sleep 3
+          done
+          "$ANDROID_HOME/platform-tools/adb" devices | grep -q 'emulator.*device$' || { tail -40 emulator.log; echo "::error::the emulator does not answer"; exit 1; }
+          timeout 1200 bash tools/shots/shots.sh "apks/Veilgram-$VERSION-x86_64.apk" shots || { tail -40 emulator.log; exit 1; }
+
+      # They wait in a branch of their own, the good ones go to docs/images by hand.
+      - name: Keep the pictures.
+        if: ${{ !cancelled() && hashFiles('shots/*.png') != '' }}
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d); cp shots/*.png "$dir"; cd "$dir"
+          git init -q -b pictures
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com"
+          git add -A && git commit -qm "Pictures of $VERSION"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" pictures
