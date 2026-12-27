@@ -4,7 +4,11 @@
 
 Un client Telegram non officiel : calme, privé et à code ouvert. Il existe aussi une [version pour Windows](https://github.com/Vladislav290/veilgram-desktop).
 
-<!-- screens -->
+| Premier lancement | Tous nos réglages | Thèmes | Polices |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/screen-welcome.png" alt="Premier lancement" width="200"> | <img src="docs/images/screen-hub.png" alt="Tous nos réglages" width="200"> | <img src="docs/images/screen-theme.png" alt="Thèmes" width="200"> | <img src="docs/images/screen-font.png" alt="Polices" width="200"> |
+| **Mode fantôme** | **Appareil inventé** | **Confidentialité** | **Tor** |
+| <img src="docs/images/screen-ghost.png" alt="Mode fantôme" width="200"> | <img src="docs/images/screen-device.png" alt="Appareil inventé" width="200"> | <img src="docs/images/screen-privacy.png" alt="Confidentialité" width="200"> | <img src="docs/images/screen-tor.png" alt="Tor" width="200"> |
 
 ## Le premier lancement
 

@@ -4,7 +4,11 @@
 
 An unofficial Telegram client: quiet, private and open source. There is a [version for Windows](https://github.com/Vladislav290/veilgram-desktop) too.
 
-<!-- screens -->
+| First launch | Everything of ours | Themes | Fonts |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/screen-welcome.png" alt="First launch" width="200"> | <img src="docs/images/screen-hub.png" alt="Everything of ours" width="200"> | <img src="docs/images/screen-theme.png" alt="Themes" width="200"> | <img src="docs/images/screen-font.png" alt="Fonts" width="200"> |
+| **Ghost mode** | **Invented device** | **Privacy** | **Tor** |
+| <img src="docs/images/screen-ghost.png" alt="Ghost mode" width="200"> | <img src="docs/images/screen-device.png" alt="Invented device" width="200"> | <img src="docs/images/screen-privacy.png" alt="Privacy" width="200"> | <img src="docs/images/screen-tor.png" alt="Tor" width="200"> |
 
 ## The first launch
 

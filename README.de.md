@@ -4,7 +4,11 @@
 
 Ein inoffizieller Telegram-Client: ruhig, privat und quelloffen. Es gibt auch eine [Version für Windows](https://github.com/Vladislav290/veilgram-desktop).
 
-<!-- screens -->
+| Erster Start | Alle unsere Einstellungen | Designs | Schriften |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/screen-welcome.png" alt="Erster Start" width="200"> | <img src="docs/images/screen-hub.png" alt="Alle unsere Einstellungen" width="200"> | <img src="docs/images/screen-theme.png" alt="Designs" width="200"> | <img src="docs/images/screen-font.png" alt="Schriften" width="200"> |
+| **Geistermodus** | **Erfundenes Gerät** | **Privatsphäre** | **Tor** |
+| <img src="docs/images/screen-ghost.png" alt="Geistermodus" width="200"> | <img src="docs/images/screen-device.png" alt="Erfundenes Gerät" width="200"> | <img src="docs/images/screen-privacy.png" alt="Privatsphäre" width="200"> | <img src="docs/images/screen-tor.png" alt="Tor" width="200"> |
 
 ## Der erste Start
 

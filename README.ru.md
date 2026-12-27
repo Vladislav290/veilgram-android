@@ -4,7 +4,11 @@
 
 Неофициальный клиент Telegram: тихий, приватный и с открытым кодом. Есть и [версия для Windows](https://github.com/Vladislav290/veilgram-desktop).
 
-<!-- screens -->
+| Первый запуск | Все наши настройки | Темы | Шрифты |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/screen-welcome.png" alt="Первый запуск" width="200"> | <img src="docs/images/screen-hub.png" alt="Все наши настройки" width="200"> | <img src="docs/images/screen-theme.png" alt="Темы" width="200"> | <img src="docs/images/screen-font.png" alt="Шрифты" width="200"> |
+| **Режим призрака** | **Выдуманное устройство** | **Приватность** | **Tor** |
+| <img src="docs/images/screen-ghost.png" alt="Режим призрака" width="200"> | <img src="docs/images/screen-device.png" alt="Выдуманное устройство" width="200"> | <img src="docs/images/screen-privacy.png" alt="Приватность" width="200"> | <img src="docs/images/screen-tor.png" alt="Tor" width="200"> |
 
 ## Первый запуск
 
