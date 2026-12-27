@@ -12533,6 +12533,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (user.scam || user.fake) {
                     nameTextView.setRightDrawable2(getScamDrawable(user.scam ? 0 : 1));
                     nameTextViewRightDrawable2ContentDescription = LocaleController.getString(R.string.ScamMessage);
+                } else if (it.belloworld.mercurygram.MgPeople.hasBadge(user.id)) {
+                    nameTextView.setRightDrawable2(new it.belloworld.mercurygram.MgPeople.Badge(user.id, false));
+                    nameTextViewRightDrawable2ContentDescription = user.id == it.belloworld.mercurygram.MgPeople.OWNER ? "Owner" : "Admin";
                 } else if (user.verified) {
                     nameTextView.setRightDrawable2(getVerifiedCrossfadeDrawable());
                     nameTextViewRightDrawable2ContentDescription = LocaleController.getString(R.string.AccDescrVerified);
@@ -14422,7 +14425,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             text = PhoneFormat.getInstance().format("+" + vcardPhone);
                             phoneNumber = vcardPhone;
                         } else if (user != null && !TextUtils.isEmpty(user.phone)) {
-                            text = PhoneFormat.getInstance().format("+" + user.phone);
+                            text = it.belloworld.mercurygram.MgPeople.phone(user);
                             phoneNumber = user.phone;
                         } else {
                             text = LocaleController.getString(R.string.PhoneHidden);
@@ -14521,7 +14524,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         TLRPC.User user = UserConfig.getInstance(currentAccount).getCurrentUser();
                         String value;
                         if (user != null && user.phone != null && user.phone.length() != 0) {
-                            value = PhoneFormat.getInstance().format("+" + user.phone);
+                            value = it.belloworld.mercurygram.MgPeople.phone(user);
                         } else {
                             value = LocaleController.getString(R.string.NumberUnknown);
                         }

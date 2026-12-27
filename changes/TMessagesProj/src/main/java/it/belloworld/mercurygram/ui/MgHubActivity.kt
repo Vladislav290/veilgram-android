@@ -18,11 +18,15 @@ import org.telegram.ui.SettingsActivity.SettingCell
 /** Everything the fork adds, by subject. Each row opens a short page instead of one endless list. */
 class MgHubActivity : UniversalFragment() {
 
-    private enum class Row { THEME, FONT, GHOST, TOR, DEVICE, LINKS, CHATS, MEDIA, PUSH, UPDATES, AGAIN }
+    private enum class Row { THEME, FONT, GHOST, TOR, DEVICE, LINKS, CHATS, MEDIA, PUSH, UPDATES, AGAIN, PANEL }
 
     override fun getTitle(): CharSequence = "Veilgram"
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
+        if (it.belloworld.mercurygram.MgPeople.hasBadge(userConfig.getClientUserId())) {
+            items.add(row(Row.PANEL, VIOLET, R.drawable.msg_settings, str("Панель", "Panel"), str("Номер и коллекция в профиле", "Number and collection in the profile")))
+            items.add(UItem.asShadow(null))
+        }
         items.add(UItem.asHeader(str("Оформление", "Look")))
         items.add(row(Row.THEME, VIOLET, R.drawable.msg_theme, str("Тема", "Theme"), themeName()))
         val font = MgFonts.chosenFamily().let { if (it == MgFonts.Family.SYSTEM) str("Шрифт телефона", "Font of the phone") else it.title }
@@ -74,6 +78,7 @@ class MgHubActivity : UniversalFragment() {
                 Row.PUSH -> MercurygramSettingsActivity(R.string.MercurygramSettingsNotifications)
                 Row.UPDATES -> MercurygramSettingsActivity(R.string.MercurygramSettingsUpdates)
                 Row.AGAIN -> MgWelcomeActivity()
+                Row.PANEL -> MgPanelActivity()
             }
         )
     }
