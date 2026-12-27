@@ -50,8 +50,9 @@ public class Shots extends Instrumentation {
                 take("tor" + end, () -> make("MgTorSettingsActivity"));
                 take("device" + end, () -> make("MgIdentityActivity"));
             }
-            take("chat" + end, () -> type("org.telegram.ui.ThemeActivity").getConstructor(int.class).newInstance(0));
         }
+        // Last: it draws sample messages and may not live without an account.
+        take("chat", () -> type("org.telegram.ui.ThemeActivity").getConstructor(int.class).newInstance(0));
         Bundle result = new Bundle();
         result.putInt("pictures", good);
         finish(Activity.RESULT_OK, result);

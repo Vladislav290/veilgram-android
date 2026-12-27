@@ -46,7 +46,8 @@ demo enter; demo clock -e hhmm 1200; demo battery -e level 100 -e plugged false
 demo network -e wifi show -e level 4 -e mobile hide; demo notifications -e visible false
 "$adb" logcat -c
 timeout 600 "$adb" shell am instrument -w io.github.veilgram.shots/.Shots | tee "$work/log" || true
-"$adb" logcat -d -s VeilShots AndroidRuntime | tail -80
+"$adb" logcat -d -s VeilShots | tail -50
+"$adb" logcat -d -b crash > "$out/crash.txt" || true; head -45 "$out/crash.txt"
 "$adb" pull "/sdcard/Android/data/$app/files/shots/." "$out" || true
 ls -la "$out"
 grep -q 'pictures=' "$work/log" || echo "::warning::the pictures are not complete"
