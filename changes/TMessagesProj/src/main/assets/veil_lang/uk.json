@@ -119,5 +119,17 @@
   "Midnight": "Північ",
   "Sunset": "Захід сонця",
   "Theme": "Тема",
-  "Short settings menu": "Коротке меню налаштувань"
+  "Short settings menu": "Коротке меню налаштувань",
+  "Look": "Оформлення",
+  "Ghost mode, ads, speed": "Привид, реклама, швидкість",
+  "Messages go through the Tor network": "Повідомлення йдуть через мережу Tor",
+  "What Telegram knows about the phone": "Що Telegram знає про телефон",
+  "Links, search and drafts": "Посилання, пошук і чернетки",
+  "Photos, videos and files are loaded directly, not through Tor.": "Фото, відео та файли завантажуються напряму, повз Tor.",
+  "Features": "Функції",
+  "Chats and interface": "Чати та інтерфейс",
+  "Photo, video and sound": "Фото, відео та звук",
+  "Updates": "Оновлення",
+  "Run the first setup again": "Пройти знайомство ще раз",
+  "Theme, font, ghost mode, Tor": "Тема, шрифт, привид, Tor"
 }

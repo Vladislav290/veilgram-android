@@ -83,7 +83,6 @@
     <!-- Plugin Tor companion (TMessagesProj_PluginTor). Signature-level
          permission gates bindService against the IMgTorService.BIND action;
          both APKs share the signing key by invariant. -->
-    <uses-permission android:name="it.belloworld.mercurygram.plugin.tor.BIND" />
 
     <queries>
         <intent>
@@ -492,6 +491,20 @@
             android:useAppZygote="true"
             android:exported="false"
             tools:targetApi="29" />
+
+        <!-- Tor, in a process of its own -->
+        <service
+            android:name="it.belloworld.mercurygram.plugin.tor.MgTorService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:process=":tor">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="tor_anonymity_network_client" />
+            <intent-filter>
+                <action android:name="it.belloworld.mercurygram.plugin.tor.BIND" />
+            </intent-filter>
+        </service>
 
         <service
             android:name=".AuthenticatorService"

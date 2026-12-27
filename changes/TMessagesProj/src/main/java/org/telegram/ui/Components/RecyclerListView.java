@@ -3411,6 +3411,10 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
     public static final int TAG_NOT_SECTION = -33024;
 
     public void disableSections() {
+        if (segmentsDecoration != null) {
+            removeItemDecoration(segmentsDecoration);
+            segmentsDecoration = null;
+        }
         ThemeBind.listSelectorColor(this, Theme.key_listSelector, resourcesProvider);
         bitmapSectionsDrawBackground = false;
         this.isSectionView = null;
@@ -3480,7 +3484,13 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
         invalidate();
     }
 
+    private ItemDecoration segmentsDecoration; // fork
+
     private void installSectionsDecoration() {
+        if (segmentsDecoration != null) {
+            removeItemDecoration(segmentsDecoration);
+            segmentsDecoration = null;
+        }
         if (sectionsItemDecoration != null) {
             removeItemDecoration(sectionsItemDecoration);
             sectionsItemDecoration = null;
@@ -3510,6 +3520,9 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
             sectionsItemDecoration = new ListSectionsDecoration(this, isSectionView, sectionPadding, sectionTopPadding);
             addItemDecoration(sectionsItemDecoration);
         }
+        if (!ownSectionsBackground) {
+            addItemDecoration(segmentsDecoration = new it.belloworld.mercurygram.MgMaterial.Segments(isSectionView, this::getSectionsBackgroundColorForDecoration));
+        }
     }
 
     private boolean ownSectionsBackground;
@@ -3531,10 +3544,10 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
     }
 
     public void setSections() {
-        setSections(dp(12), dp(16), false);
+        setSections(dp(12), dp(24), false);
     }
     public void setSections(boolean topPadding) {
-        setSections(dp(12), dp(16), topPadding);
+        setSections(dp(12), dp(24), topPadding);
     }
     public void setSections(int padding, float roundRadius, boolean topPadding) {
         final Utilities.CallbackReturn<View, Boolean> isSectionView =

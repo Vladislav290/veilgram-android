@@ -17,6 +17,10 @@ Después de entrar, la aplicación pregunta lo principal en un minuto: tema, fue
 - No se comunica de dónde se instaló ni lo rápido que es el teléfono, y las miniaplicaciones ven el mismo dispositivo inventado
 - Sin telemetría. Los servicios internos están cerrados para otras aplicaciones
 
+**Tor incluido**
+- No hay que instalar nada: Tor, Snowflake, obfs4 y WebTunnel ya están en la aplicación. Veilgram → Tor
+- Por él van la entrada y los mensajes. Mientras Tor está activado pero aún sin conexión, los mensajes no lo evitan
+
 **Modo fantasma**
 - Sin confirmaciones de lectura, sin «en línea», sin «escribiendo», sin vistas de historias. Cada cosa por separado
 
@@ -30,7 +34,8 @@ Después de entrar, la aplicación pregunta lo principal en un minuto: tema, fue
 **Aspecto**
 - Temas: Lavanda, Violeta, AMOLED, Medianoche, Atardecer y los colores del fondo (Material You, Android 12+)
 - Fuentes Onest, Golos, Inter, Rubik o la del teléfono, tres grosores, tres tamaños
-- Menú de ajustes corto, forma de los avatares, las pestañas de más se pueden ocultar
+- Ajustes en Material 3: filas como tarjetas separadas, iconos en tonos suaves, interruptores nuevos
+- Tres pestañas: chats, ajustes, perfil. Menú de ajustes corto, forma de los avatares, las pestañas de más se pueden ocultar
 
 **Velocidad y batería**
 - Los archivos se descargan por 4 u 8 conexiones. Un cliente normal sin Premium usa 2
@@ -43,7 +48,7 @@ Los ajustes están en Ajustes → Veilgram. Nuestras pantallas están en siete i
 
 ## Lo que no puede hacer
 
-Telegram siempre ve el número de la cuenta y la dirección IP, así funciona el servicio. La IP la oculta una VPN. En la versión de Android todavía no hay Tor. Los mensajes que se autodestruyen se marcan como abiertos, como siempre.
+Telegram siempre ve el número de la cuenta y la dirección IP, así funciona el servicio. Tor oculta la IP para los mensajes, pero las fotos, los vídeos y los archivos se cargan directamente. Para todo a la vez la oculta una VPN. Los mensajes que se autodestruyen se marcan como abiertos, como siempre.
 
 ## Instalación
 

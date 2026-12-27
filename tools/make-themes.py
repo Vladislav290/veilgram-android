@@ -86,6 +86,10 @@ def make(name, base, colours, dark, fixed=()):
             values[key] = value
             line = f"{key}={value}"
         lines.append(line)
+    if name in FLOW:
+        names = ("chat_wallpaper", "chat_wallpaper_gradient_to", "key_chat_wallpaper_gradient_to2", "key_chat_wallpaper_gradient_to3")
+        lines = [line for line in lines if line.partition("=")[0] not in names]
+        lines += [f"{key}={value}" for key, value in zip(names, FLOW[name])]
     (ASSETS / f"{name}.attheme").write_text("\n".join(lines) + "\n", "utf-8", newline="\n")
     print(name, values["windowBackgroundWhite"], values["chat_inBubble"], values["chat_outBubble"], values["chat_outBubbleGradient3"])
     for front, back in PAIRS:
@@ -95,6 +99,13 @@ def make(name, base, colours, dark, fixed=()):
                 print(f"  low contrast {ratio:.1f}: {front} on {back}")
 
 
+# AMOLED is not here: its background stays black.
+FLOW = {
+    "veil_lavender": ("#ffe9e0ff", "#fff9efff", "#ffdfe6ff", "#ffffeaf3"),
+    "veil_violet": ("#ff1a1430", "#ff2a1d4f", "#ff15152c", "#ff34204a"),
+    "veil_midnight": ("#ff0c1626", "#ff12304f", "#ff0b1c33", "#ff123a4d"),
+    "veil_sunset": ("#ff24131a", "#ff4a2030", "#ff2a1712", "#ff50301f"),
+}
 VIOLET = palette(292, 0.19, 0.05, 340, 0.12, 0.022)
 make("veil_lavender", "monet_light.attheme", VIOLET, False, {"n1_50": "#fffaf7ff", "a2_50": "#ffeee8fb"}.items())
 make("veil_violet", "monet_dark.attheme", VIOLET, True)

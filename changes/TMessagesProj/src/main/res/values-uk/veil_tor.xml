@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MercurygramTorPluginNotificationChannel">Tor</string>
+    <string name="MercurygramTorPluginNotificationTitle">Tor</string>
+    <string name="MercurygramTorPluginNotificationBootstrap">Підключаюся…</string>
+    <string name="MercurygramTorPluginNotificationReady">Повідомлення йдуть через Tor</string>
+</resources>

@@ -93,7 +93,7 @@ public final class MgTorClient {
     private static final String BIND_ACTION         = "it.belloworld.mercurygram.plugin.tor.BIND";
 
     private static String pluginPackage() {
-        return PLUGIN_PACKAGE_BASE;
+        return ApplicationLoader.applicationContext.getPackageName(); // fork: Tor is inside
     }
 
     // Cert allowlist: Mercurygram ships under two signing keys (developer
@@ -645,8 +645,7 @@ public final class MgTorClient {
      * pre-upgrade flag doesn't leave MTProto wedged on the blocking stub.
      */
     public static boolean isFdroidPreS() {
-        return Build.VERSION.SDK_INT < Build.VERSION_CODES.S
-                && MgUpdateChecker.isFdroidBuild();
+        return false; // fork: nothing to bind across signatures
     }
 
     /** True iff the plugin is installed, signature-verified, and bound (or known-bindable). */
@@ -1737,6 +1736,7 @@ public final class MgTorClient {
     private boolean verifyPluginSignature() {
         Context ctx = appContext;
         if (ctx == null) return false;
+        if (ctx.getPackageName().equals(pluginPackage())) return true; // fork: it is this app
         byte[][] allowed = allowedCertSha256();
         try {
             // Sanity: main must itself be signed by one of the allowed keys.

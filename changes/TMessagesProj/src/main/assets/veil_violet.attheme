@@ -379,7 +379,6 @@ chat_topPanelTitle=#ffc7c1e5
 chat_unreadMessagesStartArrowIcon=#ffe2defe
 chat_unreadMessagesStartBackground=#ff1c1a25
 chat_unreadMessagesStartText=#ffe2defe
-chat_wallpaper=#ff1c1a25
 checkbox=#ffe2defe
 checkboxCheck=#ff1c1a25
 checkboxDisabled=#ff918cad
@@ -703,3 +702,7 @@ windowBackgroundWhiteLinkSelection=#ff5e5c6a
 windowBackgroundWhiteLinkText=#fffed4ef
 windowBackgroundWhiteValueText=#ffe2defe
  
+chat_wallpaper=#ff1a1430
+chat_wallpaper_gradient_to=#ff2a1d4f
+key_chat_wallpaper_gradient_to2=#ff15152c
+key_chat_wallpaper_gradient_to3=#ff34204a

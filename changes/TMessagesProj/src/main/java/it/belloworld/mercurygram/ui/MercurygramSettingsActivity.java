@@ -82,11 +82,30 @@ public class MercurygramSettingsActivity extends UniversalFragment {
 
     @Override
     protected CharSequence getTitle() {
-        return LocaleController.getString(R.string.MercurygramSettings);
+        return LocaleController.getString(part != 0 ? part : R.string.MercurygramSettings);
+    }
+
+    /** Fork: the header of the only part to show, 0 for all of them. */
+    private final int part;
+
+    public MercurygramSettingsActivity() {
+        this(0);
+    }
+
+    public MercurygramSettingsActivity(int part) {
+        super();
+        this.part = part;
     }
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        fillAll(items);
+        if (part != 0) {
+            MgHubActivity.keepPart(items, part);
+        }
+    }
+
+    private void fillAll(ArrayList<UItem> items) {
         items.add(UItem.asButton(ID_FORK, R.drawable.msg2_secret, MgForkSettingsActivity.str("Призрак и чистка", "Ghost & cleanup")));
         items.add(UItem.asButton(ID_DEVICE, R.drawable.msg2_devices, MgForkSettingsActivity.str("Устройство", "Device")));
         items.add(UItem.asShadow(null));

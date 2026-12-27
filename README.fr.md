@@ -17,6 +17,10 @@ Après la connexion, l'application demande l'essentiel en une minute : thème, p
 - La source d'installation et la puissance du téléphone ne sont pas communiquées, les mini-applications voient le même appareil inventé
 - Pas de télémétrie. Les services internes sont fermés aux autres applications
 
+**Tor intégré**
+- Rien à installer : Tor, Snowflake, obfs4 et WebTunnel sont dans l'application. Veilgram → Tor
+- La connexion et les messages passent par lui. Tant que Tor est activé mais pas encore connecté, les messages ne le contournent pas
+
 **Mode fantôme**
 - Pas de confirmation de lecture, pas d'« en ligne », pas d'« écrit », pas de vues de stories. Chaque point séparément
 
@@ -30,7 +34,8 @@ Après la connexion, l'application demande l'essentiel en une minute : thème, p
 **Apparence**
 - Thèmes : Lavande, Violette, AMOLED, Minuit, Coucher de soleil et les couleurs du fond d'écran (Material You, Android 12+)
 - Polices Onest, Golos, Inter, Rubik ou celle du téléphone, trois épaisseurs, trois tailles
-- Menu de réglages court, forme des avatars, onglets superflus masqués
+- Réglages en Material 3 : lignes en cartes séparées, icônes aux tons doux, nouveaux interrupteurs
+- Trois onglets : discussions, réglages, profil. Menu de réglages court, forme des avatars, onglets superflus masqués
 
 **Vitesse et batterie**
 - Les fichiers passent par 4 ou 8 connexions. Un client ordinaire sans Premium en utilise 2
@@ -43,7 +48,7 @@ Les réglages sont dans Paramètres → Veilgram. Nos écrans existent en sept l
 
 ## Ce qu'elle ne peut pas faire
 
-Telegram voit toujours le numéro du compte et l'adresse IP, le service fonctionne ainsi. Un VPN cache l'IP. Il n'y a pas encore Tor dans la version Android. Les messages éphémères sont signalés comme ouverts, comme d'habitude.
+Telegram voit toujours le numéro du compte et l'adresse IP, le service fonctionne ainsi. Tor cache l'IP pour les messages, mais les photos, vidéos et fichiers sont chargés directement. Un VPN la cache pour tout. Les messages éphémères sont signalés comme ouverts, comme d'habitude.
 
 ## Installation
 

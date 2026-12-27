@@ -4160,6 +4160,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 canvas.restore();
             }
 
+            if (isDialogCell && !isSelected) { // fork: a card under every chat
+                it.belloworld.mercurygram.MgMaterial.drawChat(canvas, getMeasuredWidth(), getMeasuredHeight(), -translateY,
+                        (unreadCount > 0 || markUnread) && !dialogMuted, getIsPinned(), resourcesProvider);
+            }
+
             if (translationX != 0) {
                 if (cornerProgress < 1.0f) {
                     cornerProgress += 16f / 150.0f;
@@ -4893,7 +4898,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             canvas.restore();
         }
 
-        if (useSeparator) {
+        if (useSeparator && !isDialogCell) { // fork: cards need no lines
             int left;
             if (fullSeparator || currentDialogFolderId != 0 && archiveHidden && !fullSeparator2 || fullSeparator2 && !archiveHidden) {
                 left = 0;

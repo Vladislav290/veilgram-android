@@ -85,7 +85,6 @@ public class MgForkSettingsActivity extends UniversalFragment {
         items.add(UItem.asHeader(str("Телеметрия и лишнее", "Telemetry and bloat")));
         items.add(UItem.asCheck(ID_TELEMETRY, str("Блокировать телеметрию", "Block telemetry")).setChecked(Flag.BLOCK_TELEMETRY.on()));
         items.add(UItem.asCheck(ID_ADS, str("Убрать рекламу", "Remove ads")).setChecked(SharedConfig.removeAdsAndProxySponsor));
-        items.add(UItem.asCheck(ID_NEWS, str("Скрыть вкладку «Новости»", "Hide the News tab")).setChecked(Flag.HIDE_NEWS.on()));
         items.add(UItem.asCheck(ID_STORIES, str("Скрыть истории", "Hide stories")).setChecked(mg.hideStories));
         items.add(UItem.asCheck(ID_PREMIUM, str("Скрыть рекламу Premium", "Hide Premium promo")).setChecked(mg.hidePremiumPromo));
         items.add(UItem.asCheck(ID_AI, str("Скрыть ИИ-функции", "Hide AI features")).setChecked(mg.disableAiEditor && mg.disableAiSummary));

@@ -17,6 +17,10 @@ Nach der Anmeldung fragt die App in einer Minute das Wichtigste: Design, Schrift
 - Installationsquelle und Leistungsklasse werden nicht gemeldet, Mini-Apps sehen dasselbe erfundene Gerät
 - Keine Telemetrie. Interne Dienste sind für andere Apps geschlossen
 
+**Tor eingebaut**
+- Nichts zu installieren: Tor, Snowflake, obfs4 und WebTunnel stecken in der App. Veilgram → Tor
+- Anmeldung und Nachrichten laufen darüber. Solange Tor an, aber noch nicht verbunden ist, gehen Nachrichten nicht daran vorbei
+
 **Geistmodus**
 - Keine Lesebestätigungen, kein „online“, kein „schreibt“, keine Story-Aufrufe. Jeder Punkt einzeln
 
@@ -30,7 +34,8 @@ Nach der Anmeldung fragt die App in einer Minute das Wichtigste: Design, Schrift
 **Aussehen**
 - Designs: Lavendel, Veilchen, AMOLED, Mitternacht, Sonnenuntergang und die Farben des Hintergrunds (Material You, Android 12+)
 - Schriften Onest, Golos, Inter, Rubik oder die des Telefons, drei Stärken, drei Größen
-- Kurzes Einstellungsmenü, Form der Profilbilder, überflüssige Tabs lassen sich ausblenden
+- Einstellungen in Material 3: Zeilen als eigene Karten, getönte Symbole, neue Schalter
+- Drei Tabs: Chats, Einstellungen, Profil. Kurzes Einstellungsmenü, Form der Profilbilder, überflüssige Tabs lassen sich ausblenden
 
 **Tempo und Akku**
 - Dateien laden über 4 oder 8 Verbindungen. Ein gewöhnlicher Client ohne Premium nimmt 2
@@ -43,7 +48,7 @@ Die Einstellungen stehen unter Einstellungen → Veilgram. Unsere Bildschirme gi
 
 ## Was sie nicht kann
 
-Die Nummer des Kontos und die IP-Adresse sieht Telegram immer, so funktioniert der Dienst. Die IP verbirgt ein VPN. Tor gibt es in der Android-Version noch nicht. Selbstzerstörende Nachrichten werden wie üblich als geöffnet gemeldet.
+Die Nummer des Kontos und die IP-Adresse sieht Telegram immer, so funktioniert der Dienst. Tor verbirgt die IP für Nachrichten, aber Fotos, Videos und Dateien werden direkt geladen. Für alles zusammen verbirgt sie ein VPN. Selbstzerstörende Nachrichten werden wie üblich als geöffnet gemeldet.
 
 ## Installation
 

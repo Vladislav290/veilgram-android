@@ -119,5 +119,17 @@
   "Midnight": "Mitternacht",
   "Sunset": "Sonnenuntergang",
   "Theme": "Design",
-  "Short settings menu": "Kurzes Einstellungsmenü"
+  "Short settings menu": "Kurzes Einstellungsmenü",
+  "Look": "Aussehen",
+  "Ghost mode, ads, speed": "Geistmodus, Werbung, Tempo",
+  "Messages go through the Tor network": "Nachrichten laufen über das Tor-Netzwerk",
+  "What Telegram knows about the phone": "Was Telegram über das Telefon weiß",
+  "Links, search and drafts": "Links, Suche und Entwürfe",
+  "Photos, videos and files are loaded directly, not through Tor.": "Fotos, Videos und Dateien werden direkt geladen, nicht über Tor.",
+  "Features": "Funktionen",
+  "Chats and interface": "Chats und Oberfläche",
+  "Photo, video and sound": "Foto, Video und Ton",
+  "Updates": "Updates",
+  "Run the first setup again": "Ersteinrichtung noch einmal starten",
+  "Theme, font, ghost mode, Tor": "Design, Schrift, Geistmodus, Tor"
 }

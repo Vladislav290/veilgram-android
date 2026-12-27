@@ -17,6 +17,10 @@ After the login the app asks the main things in a minute: theme, font, privacy, 
 - The source of the installation and the speed class of the phone are not reported, mini apps see the same invented device
 - No telemetry. Internal services are closed for other apps
 
+**Tor inside**
+- Nothing to install: Tor, Snowflake, obfs4 and WebTunnel are in the app. Veilgram → Tor
+- Login and messages go through it. While Tor is on and not connected yet, messages do not go around it
+
 **Ghost mode**
 - No read receipts, no online, no typing, no story views. Each one separately
 
@@ -30,7 +34,8 @@ After the login the app asks the main things in a minute: theme, font, privacy, 
 **Look**
 - Themes: Lavender, Violet, AMOLED, Midnight, Sunset and the colours of the wallpaper (Material You, Android 12+)
 - Fonts Onest, Golos, Inter, Rubik or the font of the phone, three weights, three sizes
-- A short settings menu, avatar shapes, extra tabs can be hidden
+- Settings in Material 3: rows as separate cards, tonal icons, new switches, everything of ours sorted by subject
+- Three tabs: chats, settings, profile. A short settings menu, avatar shapes, extra tabs can be hidden
 
 **Speed and battery**
 - Files load over 4 or 8 connections. A regular client without Premium uses 2
@@ -43,7 +48,7 @@ The settings are in Settings → Veilgram. Our screens are in English, Russian, 
 
 ## What it can't do
 
-Telegram always sees the number of the account and the IP address, the service works this way. A VPN hides the IP. There is no Tor in the Android version yet. Self-destructing messages are reported as opened, as usual.
+Telegram always sees the number of the account and the IP address, the service works this way. Tor hides the IP while messages go through it, but photos, videos and files are loaded directly. A VPN hides it for everything. Self-destructing messages are reported as opened, as usual.
 
 ## Install
 
@@ -60,7 +65,7 @@ Telegram always sees the number of the account and the IP address, the service w
 
 [Mercurygram](https://github.com/Mercurygram/Mercurygram) 13.4.6.0.6, which is made from [Telegram for Android](https://github.com/DrKLO/Telegram). Only the differences are here: `changes/` goes on top of the sources, `tools/` has the scripts for the edits, themes, fonts and languages.
 
-To build it, take the sources with the tag `13.4.6.0.6`, copy `changes` over them, put your own keys from [my.telegram.org](https://my.telegram.org) in `API_KEYS`, put `libtmessages.49.so` and `libtwidget.so` from the Mercurygram APK in `TMessagesProj_App/src/main/jniLibs/<architecture>` and run `./gradlew :TMessagesProj_App:assembleAfatRelease -PMG_BUILD_TAG=13.4.6.1`.
+To build it, take the sources with the tag `13.4.6.0.6`, copy `changes` over them, put your own keys from [my.telegram.org](https://my.telegram.org) in `API_KEYS`, put `libtmessages.49.so` and `libtwidget.so` from the Mercurygram APK and `libmgtor.so`, `libsnowflake.so`, `libobfs4proxy.so` from its Tor plugin in `TMessagesProj_App/src/main/jniLibs/<architecture>`, copy `TMessagesProj_PluginTor/src/main/assets/tor` to `TMessagesProj/src/main/assets/tor` and run `./gradlew :TMessagesProj_App:assembleAfatRelease -PMG_BUILD_TAG=13.4.6.1`.
 
 The fonts are under the OFL, the code is under GPL-2.0.
 

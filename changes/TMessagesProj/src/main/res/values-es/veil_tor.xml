@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MercurygramTorPluginNotificationChannel">Tor</string>
+    <string name="MercurygramTorPluginNotificationTitle">Tor</string>
+    <string name="MercurygramTorPluginNotificationBootstrap">Conectando…</string>
+    <string name="MercurygramTorPluginNotificationReady">Los mensajes van por Tor</string>
+</resources>
